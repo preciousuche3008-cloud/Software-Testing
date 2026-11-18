@@ -54,5 +54,4 @@ test('user can log out', async ({ page }) => {
 
     await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible();
     await expect(page.getByRole('link', { name: user.username })).not.toBeVisible();
-
 });
