@@ -22,4 +22,4 @@ npx playwright show-report
 ```
 
 ## Project status
-Work in progress. Currently at: authentication tests. i wanna check something real quick
+Work in progress. Currently at: authentication tests.

@@ -15,7 +15,7 @@ function uniqueArticle() {
         title: `Test article ${id}`,
         description: 'A short description',
         body: 'This is the body of the article.',
-        tags: 'Testing , playwright'
+        tags: 'Testing '
     };
 }
 
