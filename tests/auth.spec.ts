@@ -1,13 +1,5 @@
 import { test, expect } from '@playwright/test';
-
-function uniqueUser() {
-    const id = Date.now();
-    return {
-        username: `user${id}`,
-        email: `user${id}@example.com`,
-        password: 'Password123!',
-    };
-}
+import { uniqueUser, uniqueArticle } from '../helpers/testData';
 
 test('user can log in', async ({ page }) => {
     const user = uniqueUser();

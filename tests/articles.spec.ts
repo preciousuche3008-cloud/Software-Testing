@@ -1,23 +1,5 @@
 import { test, expect, Page } from '@playwright/test';
-
-function uniqueUser() {
-    const id = Date.now();
-    return {
-        username: 'user${id}',
-        email: 'user${id}@example.com',
-        password: 'Password123!'
-    };
-}
-
-function uniqueArticle() {
-    const id = Date.now();
-    return {
-        title: `Test article ${id}`,
-        description: 'A short description',
-        body: 'This is the body of the article.',
-        tags: 'Testing '
-    };
-}
+import { uniqueUser, uniqueArticle } from '../helpers/testData';
 
 async function registerUser(page: Page, user: ReturnType<typeof uniqueUser>) {
     await page.goto('/register');
