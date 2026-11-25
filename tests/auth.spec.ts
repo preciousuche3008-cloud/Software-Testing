@@ -1,14 +1,13 @@
 import { test, expect } from '@playwright/test';
-import { uniqueUser, uniqueArticle } from '../helpers/testData';
+import { uniqueUser } from '../helpers/testData';
+import { RegisterPage } from '../pages/RegisterPage';
 
 test('user can log in', async ({ page }) => {
     const user = uniqueUser();
+    const registerPage = new RegisterPage(page);
 
-    await page.goto('/register');
-    await page.getByPlaceholder('Username').fill(user.username);
-    await page.getByPlaceholder('Email').fill(user.email);
-    await page.getByPlaceholder('Password').fill(user.password);
-    await page.getByRole('button', { name: 'Sign up' }).click();
+    await registerPage.goto();
+    await registerPage.register(user);
 
     await expect(page.getByRole('link', { name: user.username })).toBeVisible();
     await page.getByRole('link', { name: 'Settings' }).click();
