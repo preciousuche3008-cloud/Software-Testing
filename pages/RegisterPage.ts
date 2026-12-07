@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 import { User } from '../helpers/testData';
 
 export class RegisterPage {
@@ -6,14 +6,14 @@ export class RegisterPage {
   readonly usernameInput: Locator;
   readonly emailInput: Locator;
   readonly passwordInput: Locator;
-  readonly signUpButton: Locator;
+  readonly submitButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.usernameInput = page.getByPlaceholder('Username');
     this.emailInput = page.getByPlaceholder('Email');
     this.passwordInput = page.getByPlaceholder('Password');
-    this.signUpButton = page.getByRole('button', { name: 'Sign up' });
+    this.submitButton = page.getByRole('button', { name: 'Sign up' });
   }
 
   async goto() {
@@ -21,9 +21,15 @@ export class RegisterPage {
   }
 
   async register(user: User) {
+    await this.goto();
     await this.usernameInput.fill(user.username);
     await this.emailInput.fill(user.email);
     await this.passwordInput.fill(user.password);
-    await this.signUpButton.click();
+    await this.submitButton.click();
+
+    // Wait until we can see we're logged in
+    await expect(
+      this.page.getByRole('link', { name: user.username })
+    ).toBeVisible();
   }
 }
